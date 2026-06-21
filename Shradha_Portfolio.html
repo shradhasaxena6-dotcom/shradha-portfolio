@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shradha Saxena — FP&A Finance Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0D0D0D;
+    --ink-soft: #3D3D3D;
+    --ink-muted: #7A7A7A;
+    --paper: #F7F5F0;
+    --paper-warm: #EDE9E1;
+    --gold: #C9A84C;
+    --gold-light: #F0DFA0;
+    --gold-pale: #FBF6E8;
+    --teal: #1A6B6B;
+    --teal-light: #E8F4F4;
+    --white: #FFFFFF;
+    --border: #E2DDD4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; color: var(--ink-soft);
+    text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 60px;
+  }
+  .hero-left {
+    background: var(--ink);
+    padding: 8% 6% 8% 8%;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em {
+    font-style: italic; color: var(--gold);
+  }
+  .hero-desc {
+    font-size: 1rem; color: rgba(255,255,255,0.65);
+    max-width: 420px; line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--ink);
+    padding: 0.75rem 1.75rem;
+    font-size: 0.85rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.4); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3); color: var(--white);
+    padding: 0.75rem 1.75rem;
+    font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: background 0.2s, border-color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+  .hero-right {
+    background: var(--paper-warm);
+    padding: 8% 8% 8% 6%;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.25rem; margin-bottom: 2.5rem;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; color: var(--ink);
+    line-height: 1;
+  }
+  .stat-number span { font-size: 1.2rem; color: var(--gold); }
+  .stat-label {
+    font-size: 0.75rem; color: var(--ink-muted);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-top: 0.4rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: var(--white); border: 1px solid var(--border);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.75rem; font-weight: 500; color: var(--ink-soft);
+    letter-spacing: 0.03em;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 8%; }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--ink); line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--teal); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 0 8%;
+  }
+
+  /* WHY HIRE ME */
+  .why-section { background: var(--ink); }
+  .why-section .section-eyebrow { color: var(--gold); }
+  .why-section .section-title { color: var(--white); }
+  .why-section .section-title em { color: var(--gold); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .why-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .why-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .why-icon {
+    font-size: 1.8rem; margin-bottom: 1rem;
+  }
+  .why-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem; color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .why-card p { font-size: 0.875rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-dot {
+    position: absolute; left: -2.45rem; top: 0.4rem;
+    width: 12px; height: 12px;
+    background: var(--gold); border-radius: 50%;
+    border: 3px solid var(--paper);
+  }
+  .timeline-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--gold);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .timeline-company {
+    font-size: 0.85rem; font-weight: 600; color: var(--teal);
+    margin-bottom: 1rem; letter-spacing: 0.03em;
+  }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.875rem; color: var(--ink-soft);
+    padding: 0.4rem 0; padding-left: 1.2rem;
+    position: relative; line-height: 1.65;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-bullets li:last-child { border-bottom: none; }
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--gold); font-size: 0.8rem;
+  }
+  .timeline-bullets li strong { color: var(--ink); }
+
+  /* SKILLS */
+  .skills-section { background: var(--paper-warm); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-category {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+  }
+  .skill-cat-title {
+    font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--teal); margin-bottom: 1.2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--teal-light);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    font-size: 0.72rem; color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .skill-tag.highlight {
+    background: var(--gold-pale);
+    border-color: var(--gold-light);
+    color: var(--ink);
+  }
+
+  /* TOOLS */
+  .tools-row {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    margin-top: 2rem;
+  }
+  .tool-pill {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 0.6rem 1.2rem;
+    font-size: 0.8rem; font-weight: 500;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tool-pill:hover { border-color: var(--gold); color: var(--ink); }
+  .tool-pill .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* KEY ACHIEVEMENTS */
+  .achievements-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+  .achievement-card {
+    background: var(--white);
+    padding: 2rem 1.5rem; text-align: center;
+  }
+  .achievement-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem; color: var(--ink);
+    line-height: 1;
+  }
+  .achievement-number sup { font-size: 1rem; color: var(--gold); }
+  .achievement-label {
+    font-size: 0.78rem; color: var(--ink-muted);
+    margin-top: 0.5rem; line-height: 1.5;
+  }
+
+  /* EDUCATION & CERTS */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    padding: 1.75rem;
+  }
+  .edu-degree {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem; color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .edu-school {
+    font-size: 0.85rem; color: var(--teal);
+    font-weight: 600; margin-bottom: 0.2rem;
+  }
+  .edu-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+  .cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+  .cert-card {
+    background: var(--teal-light);
+    border: 1px solid rgba(26,107,107,0.2);
+    padding: 1.25rem; text-align: center;
+  }
+  .cert-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .cert-name {
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--teal); line-height: 1.4;
+  }
+
+  /* CAREER GOALS */
+  .goals-section { background: var(--gold-pale); }
+  .goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .goals-text p {
+    font-size: 1.05rem; color: var(--ink-soft);
+    line-height: 1.85; margin-bottom: 1.25rem;
+  }
+  .goals-list { list-style: none; }
+  .goals-list li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    font-size: 0.9rem; color: var(--ink-soft);
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .goals-list li::before { content: '◆'; color: var(--gold); font-size: 0.6rem; margin-top: 0.35rem; }
+
+  /* CONTACT */
+  .contact-section { background: var(--ink); }
+  .contact-section .section-eyebrow { color: var(--gold); }
+  .contact-section .section-title { color: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .contact-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1.75rem 1.25rem; text-align: center;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+    display: block;
+  }
+  .contact-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .contact-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+  .contact-type {
+    font-size: 0.65rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .contact-value {
+    font-size: 0.78rem; color: rgba(255,255,255,0.6);
+    word-break: break-all;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem; color: var(--ink-muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 6% 4rem; min-height: 60vh; }
+    .hero-right { padding: 4rem 6%; }
+    .why-grid, .skills-grid { grid-template-columns: 1fr 1fr; }
+    .achievements-grid { grid-template-columns: 1fr 1fr; }
+    .cert-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .goals-grid { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 3.5rem 5%; }
+    .why-grid, .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Shradha Saxena</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Wins</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-left">
+    <p class="hero-eyebrow">// Senior Financial Analyst · FP&A</p>
+    <h1 class="hero-name">Shradha<br/><em>Saxena</em></h1>
+    <p class="hero-desc">Finance professional with 5+ years turning complex multi-entity data into decisions that move the business. From IC reconciliations across 12+ countries to Power BI dashboards used by CFO-level stakeholders — I make numbers speak.</p>
+    <div class="hero-ctas">
+      <a href="mailto:Shradhasaxena6@gmail.com" class="btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">5<span>+</span></div>
+        <div class="stat-label">Years in Finance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">12<span>+</span></div>
+        <div class="stat-label">Countries Covered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">$500<span>M</span></div>
+        <div class="stat-label">Revenue Portfolio</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">67<span>%</span></div>
+        <div class="stat-label">Reporting Time Cut</div>
+      </div>
+    </div>
+    <div class="hero-tags">
+      <span class="tag">FP&A</span>
+      <span class="tag">Power BI</span>
+      <span class="tag">ARR/MRR</span>
+      <span class="tag">Variance Analysis</span>
+      <span class="tag">Anaplan</span>
+      <span class="tag">SAP FICO</span>
+      <span class="tag">Forecasting</span>
+      <span class="tag">McKinsey Forward</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY HIRE ME -->
+<section class="why-section" style="padding: 5rem 8%;">
+  <p class="section-eyebrow">// Why Hire Me</p>
+  <h2 class="section-title">What I bring to<br/><em>every team</em></h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">📊</div>
+      <h3>Numbers That Tell Stories</h3>
+      <p>I do not just produce reports — I translate complex financial data into clear, actionable narratives that senior leadership can act on immediately.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚙️</div>
+      <h3>Process-First Mindset</h3>
+      <p>I do not just fix problems — I eliminate root causes. Every reconciliation gap I resolve becomes a better process that prevents the next one.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <h3>Global Finance Experience</h3>
+      <p>Cross-entity, cross-border, cross-currency — I am comfortable managing financial complexity across 12+ countries and geographies simultaneously.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <h3>Real Business Partnering</h3>
+      <p>I push back on senior leaders with data when needed. Finance's job is to support better decisions — not just validate the ones already made.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛠️</div>
+      <h3>Tool Builder</h3>
+      <p>From VBA-automated trackers to Power BI dashboards — I build tools that save teams hours every month and never let manual effort be the bottleneck.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎓</div>
+      <h3>Continuously Learning</h3>
+      <p>MBA Finance · SAP FICO Certified · McKinsey Forward Alumna · AI-Augmented Finance. I invest in staying sharp in a field that never stops evolving.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--paper);">
+  <p class="section-eyebrow">// Professional Experience</p>
+  <h2 class="section-title">Where I have<br/><em>delivered impact</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jan 2024 — Present</div>
+      <div class="timeline-role">Finance Professional — FP&A & Business Finance</div>
+      <div class="timeline-company">SoftwareONE · Global Technology Solutions</div>
+      <ul class="timeline-bullets">
+        <li>Built <strong>driver-based forecast frameworks</strong> for ARR/MRR, Headcount & OpEx across a <strong>$500M+ revenue portfolio</strong> — improved forecast accuracy ~10% YoY through scenario and sensitivity modelling</li>
+        <li>Delivered <strong>Power BI dashboards</strong> (with Power Query & Power Pivot) and cost optimisation models used by <strong>5+ BU Heads</strong> for strategic decisions and contract negotiations</li>
+        <li>Consolidated in-quarter outlook forecasts and prepared weekly, monthly & quarterly reporting — partnered with finance teams across <strong>12+ country entities</strong> to challenge assumptions and surface revenue risks</li>
+        <li>Drove process automation in FP&A workflows — <strong>reduced manual effort 30-40%</strong> by standardising forecasting templates and building automated data refresh pipelines</li>
+        <li>Supported full month-end & quarter-end close — journal entries, reconciliations, variance analysis, and <strong>P&L bridge commentary for Regional Finance Directors and CFO office</strong></li>
+        <li>Stepped up as <strong>Assistant Team Lead</strong> for 5-member team — drove 30% performance improvement through structured reviews</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Mar 2022 — Jan 2024</div>
+      <div class="timeline-role">Finance Analyst — FP&A & Cost Management</div>
+      <div class="timeline-company">SoftwareONE · Global Technology Solutions</div>
+      <ul class="timeline-bullets">
+        <li>Produced Topline, ARR/MRR, headcount & OpEx analytics for <strong>USD 20M+ cost base</strong> — built cohort models to track retention, churn, and LTV; supported CFO-level quarterly reviews</li>
+        <li>Redesigned centralised KPI dashboards in Power BI — <strong>cut reporting turnaround 67%</strong> from 3 days to 1 day across 10+ global stakeholders</li>
+        <li>Managed <strong>GL/AP reconciliations & accruals</strong> — reduced discrepancies 25%, maintained 100% audit-ready close across all periods</li>
+        <li>Developed rolling forecast models with scenario analysis using <strong>Anaplan and TM1</strong> — presented findings to senior leadership with clear risk and opportunity flags</li>
+        <li>Conducted profitability analysis by geography and product line; supported capital allocation decisions with structured financial models</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Oct 2020 — Mar 2022</div>
+      <div class="timeline-role">Finance Executive — Reporting & Controls</div>
+      <div class="timeline-company">SoftwareONE · Global Technology Solutions</div>
+      <ul class="timeline-bullets">
+        <li>Owned P&L reporting for <strong>cost centres of INR 50-75 Cr</strong> — improved forecast reliability 6-8% through stronger budgeting and assumption validation</li>
+        <li><strong>Reduced open reconciliation items 40%</strong> in 6 months; cut month-end close by 1.5 days; zero material audit findings across all periods</li>
+        <li>Built structured Excel trackers for OpEx monitoring and headcount cost forecasting — improved cost run-rate visibility for finance leadership</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2019 — 2020</div>
+      <div class="timeline-role">Investment Intern</div>
+      <div class="timeline-company">Apollo Munich Health Insurance · Investment Department</div>
+      <ul class="timeline-bullets">
+        <li>Worked in the investment department during MBA — exposure to investment analysis and financial markets</li>
+        <li>Completed a research project on <strong>HDFC Mutual Funds</strong> — analysed fund performance, risk metrics, and market positioning</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KEY ACHIEVEMENTS -->
+<section id="achievements" style="background: var(--paper-warm);">
+  <p class="section-eyebrow">// Impact by Numbers</p>
+  <h2 class="section-title">Results that<br/><em>speak for themselves</em></h2>
+  <div class="achievements-grid">
+    <div class="achievement-card">
+      <div class="achievement-number">67<sup>%</sup></div>
+      <div class="achievement-label">Reporting turnaround reduction — 3 days to 1 day</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-number">40<sup>%</sup></div>
+      <div class="achievement-label">Reduction in open reconciliation items in 6 months</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-number">30<sup>%</sup></div>
+      <div class="achievement-label">Team performance improvement as Assistant Team Lead</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-number">25<sup>%</sup></div>
+      <div class="achievement-label">Reduction in GL/AP discrepancies through process controls</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-number">10<sup>%</sup></div>
+      <div class="achievement-label">YoY forecast accuracy improvement through driver-based modelling</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-number">1.5</div>
+      <div class="achievement-label">Days cut from month-end close cycle</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-number">5<sup>+</sup></div>
+      <div class="achievement-label">BU Heads using dashboards built for strategic decisions</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-number">0</div>
+      <div class="achievement-label">Material audit findings across all periods managed</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <p class="section-eyebrow">// Skills & Expertise</p>
+  <h2 class="section-title">Technical depth across<br/><em>the full finance stack</em></h2>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-title">FP&A & Financial Modelling</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Budgeting & Forecasting</span>
+        <span class="skill-tag highlight">Rolling Forecasts</span>
+        <span class="skill-tag highlight">Variance Analysis</span>
+        <span class="skill-tag">ARR/MRR Modelling</span>
+        <span class="skill-tag">Cohort Analysis</span>
+        <span class="skill-tag">Churn & Retention</span>
+        <span class="skill-tag">Scenario Modelling</span>
+        <span class="skill-tag">Sensitivity Analysis</span>
+        <span class="skill-tag">P&L Bridge</span>
+        <span class="skill-tag">Headcount Planning</span>
+        <span class="skill-tag">OpEx Planning</span>
+        <span class="skill-tag">Long-Range Planning</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Reporting & Controls</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Management Reporting</span>
+        <span class="skill-tag highlight">Executive Presentations</span>
+        <span class="skill-tag">GL Reconciliations</span>
+        <span class="skill-tag">Balance Sheet Sub.</span>
+        <span class="skill-tag">Intercompany Recon</span>
+        <span class="skill-tag">Journal Entries</span>
+        <span class="skill-tag">Accruals & Reclasses</span>
+        <span class="skill-tag">Month-End Close</span>
+        <span class="skill-tag">KPI Dashboards</span>
+        <span class="skill-tag">Revenue Subledger</span>
+        <span class="skill-tag">Audit Readiness</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Business Partnering</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Cross-functional Partnering</span>
+        <span class="skill-tag highlight">Stakeholder Mgmt</span>
+        <span class="skill-tag">Data-Driven Pushback</span>
+        <span class="skill-tag">Contract Negotiations</span>
+        <span class="skill-tag">Non-finance Comms</span>
+        <span class="skill-tag">Risk Identification</span>
+        <span class="skill-tag">Process Improvement</span>
+        <span class="skill-tag">12+ Country Exposure</span>
+        <span class="skill-tag">Remote Global Teams</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tools-row">
+    <div class="tool-pill"><span class="dot"></span>Advanced Excel</div>
+    <div class="tool-pill"><span class="dot"></span>Power BI</div>
+    <div class="tool-pill"><span class="dot"></span>Power Query</div>
+    <div class="tool-pill"><span class="dot"></span>Power Pivot</div>
+    <div class="tool-pill"><span class="dot"></span>Anaplan</div>
+    <div class="tool-pill"><span class="dot"></span>SAP FICO</div>
+    <div class="tool-pill"><span class="dot"></span>TM1</div>
+    <div class="tool-pill"><span class="dot"></span>Tableau</div>
+    <div class="tool-pill"><span class="dot"></span>Alteryx</div>
+    <div class="tool-pill"><span class="dot"></span>Microsoft Copilot</div>
+    <div class="tool-pill"><span class="dot"></span>VBA</div>
+    <div class="tool-pill"><span class="dot"></span>DAX</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION & CERTS -->
+<section id="education">
+  <p class="section-eyebrow">// Education & Certifications</p>
+  <h2 class="section-title">Academic foundation &<br/><em>continuous growth</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">MBA — Finance</div>
+      <div class="edu-school">Guru Gobind Singh Indraprastha University</div>
+      <div class="edu-year">2018 — 2020</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor of Business Studies</div>
+      <div class="edu-school">Jamia Millia Islamia</div>
+      <div class="edu-year">2014 — 2017</div>
+    </div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-name">SAP FICO Certified</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎯</div>
+      <div class="cert-name">McKinsey Forward Program Alumna</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div class="cert-name">Advanced Excel Certified</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div class="cert-name">AI-Augmented Finance (Copilot)</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAREER GOALS -->
+<section class="goals-section">
+  <p class="section-eyebrow">// Career Goals</p>
+  <h2 class="section-title">Where I am<br/><em>headed next</em></h2>
+  <div class="goals-grid">
+    <div class="goals-text">
+      <p>After 5+ years building a strong foundation in FP&A, financial controls, and business partnering across global markets — I am ready for the next level.</p>
+      <p>I am targeting Senior Financial Analyst and Finance Business Partner roles at global MNCs where finance has a real seat at the strategic table — not just a reporting function.</p>
+    </div>
+    <ul class="goals-list">
+      <li>Senior-level FP&A ownership — end-to-end budgeting and forecasting for a business unit</li>
+      <li>Deeper exposure to SaaS metrics, revenue analytics, and commercial finance</li>
+      <li>Growth into Finance Manager or Finance Business Partner within 2-3 years</li>
+      <li>Working in a global MNC environment — US, UK or APAC facing roles</li>
+      <li>Continuing to build expertise in Power BI, Anaplan, and AI-augmented finance</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <p class="section-eyebrow">// Let's Connect</p>
+  <h2 class="section-title">Open to the right<br/><em>opportunity</em></h2>
+  <div class="contact-grid">
+    <a href="mailto:Shradhasaxena6@gmail.com" class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-type">Email</div>
+      <div class="contact-value">Shradhasaxena6@gmail.com</div>
+    </a>
+    <a href="tel:+919999815664" class="contact-card">
+      <div class="contact-icon">📱</div>
+      <div class="contact-type">Phone</div>
+      <div class="contact-value">+91 99998 15664</div>
+    </a>
+    <a href="https://linkedin.com/in/shradha-saxena" target="_blank" class="contact-card">
+      <div class="contact-icon">💼</div>
+      <div class="contact-type">LinkedIn</div>
+      <div class="contact-value">linkedin.com/in/shradha-saxena</div>
+    </a>
+    <a href="https://wa.me/919999815664" target="_blank" class="contact-card">
+      <div class="contact-icon">💬</div>
+      <div class="contact-type">WhatsApp</div>
+      <div class="contact-value">+91 99998 15664</div>
+    </a>
+    <a href="#" class="contact-card">
+      <div class="contact-icon">📍</div>
+      <div class="contact-type">Location</div>
+      <div class="contact-value">Noida, Delhi NCR, India</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Shradha Saxena · Senior Financial Analyst · FP&A · Built with intention.</p>
+</footer>
+
+</body>
+</html>
